@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hex Lessons</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./lessons.css">
+  </head>
+  <body>
+    <main class="page lessons-page">
+      <header class="hero">
+        <a class="site-mark" href="./index.html">Hex Study</a>
+        <span class="header-sep" aria-hidden="true">/</span>
+        <h1>Lessons <span class="link-tag">In progress</span></h1>
+      </header>
+      <div class="lesson-heading" id="lesson-navigation" hidden>
+        <nav class="related-nav lesson-picker" id="lesson-picker" aria-label="Lessons">
+          <h2><button class="related-menu-toggle" type="button" aria-expanded="false" aria-controls="lesson-picker-links"></button></h2>
+          <div class="related-menu-links" id="lesson-picker-links" hidden></div>
+        </nav>
+        <a class="lesson-permalink" aria-label="Lesson permalink" title="Lesson permalink">#</a>
+      </div>
+      <article class="lesson" data-lesson-id="one-opening" data-lesson-position="19nc1,n3f5n9m7d12i15" data-evaluations="opening">
+        <div class="lesson-heading"><h2>A closer look at one opening</h2></div>
+        <div class="lesson-layout">
+          <div class="lesson-diagram">
+            <svg class="board study-board-wide lesson-board" data-lesson-board aria-label="Hex lesson board"></svg>
+          </div>
+          <div class="lesson-notes">
+            <p class="lesson-legend">
+              <span data-lesson-turn="red">Red</span> to move.
+              In each cell, the top number is KataHex's winrate for Red if Red plays there, and the bottom number is the visit count (less important).
+              <a class="lesson-analysis-link" data-lesson-link target="_blank" rel="noopener noreferrer">Board editor with KataHex</a>
+            </p>
+            <p><strong>Exercise:</strong> If you have a few minutes, look at the position and evals. Before reading on, try to find patterns that can explain why a move is strong (higher winrate) or weak, using what you already know about Hex.</p>
+            <h3>basic insights</h3>
+            <ul>
+              <li><div class="lesson-bullet-text">playing near your own edge, like <button type="button" data-move-color="red">i3</button> or <button type="button" data-move-color="red">k18</button> for red, is typically weak, especially if you already have a stone on that edge.</div>
+                <ul>
+                  <li><div class="lesson-bullet-text">imagine your edges as a row of your own stones. you already have a lot of strength in that region, it would be a waste to spend another move there.</div></li>
+                </ul>
+              </li>
+              <li><div class="lesson-bullet-text">playing adjacent to your own stone (like playing adjacent to the <button type="button" data-move-color="red">n9</button> and <button type="button" data-move-color="red">d12</button> stones) with nothing nearby is typically weak, for a similar reason.</div></li>
+              <li><div class="lesson-bullet-text">standard joseki moves like <button type="button" data-move-color="red">p15</button>, <button type="button" data-move-color="red">o14</button>, <button type="button" data-move-color="red">n13</button>, <button type="button" data-move-color="red">d16</button> on the bottom are strong when there are no red stones already on the bottom. on the other hand, the rotated counterpart of <button type="button" data-move-color="red">d16</button>, which is <button type="button" data-move-color="red">p4</button>, is weak, because <button type="button" data-move-color="red">n3</button> is already near that edge, so <button type="button" data-move-color="red">p4</button> is overplaying the top edge.</div></li>
+            </ul>
+            <h3>intermediate insights</h3>
+            <ul>
+              <li><div class="lesson-bullet-text">bridging your own stones can be strong, like <button type="button" data-move-color="red">e10</button> and <button type="button" data-move-color="red">o10</button>. however, usually avoid bridging perpendicular to the opponent's edge (like <button type="button" data-move-color="red">f11</button> or <button type="button" data-move-color="red">b13</button>).</div></li>
+              <li><div class="lesson-bullet-text"><button type="button" data-move-color="red">e5</button> is a standard joseki response to <button type="button" data-move-color="blue">f5</button> and strong.</div>
+                <ul>
+                  <li><div class="lesson-bullet-text">why is <button type="button" data-move-color="red">d5</button>, also a standard response, weak here? compared to <button type="button" data-move-color="red">e5</button>, <button type="button" data-move-color="red">d5</button> connects more strongly to the top edge as it receives less interference from <button type="button" data-move-color="blue">f5</button>, at the expense of <button type="button" data-move-color="red">d5</button> interfering less (than <button type="button" data-move-color="red">e5</button> does) with <button type="button" data-move-color="blue">f5</button>. however, <button type="button" data-move-color="red">n3</button> is already near the top edge. so <button type="button" data-move-color="red">d5</button> is overplaying the top edge (its extra strength there is largely wasted) without sufficient compensation. you can test this experimentally by evaluating the same position with the <button type="button" data-move-color="red">n3</button> stone moved near the bottom red edge; <button type="button" data-move-color="red">d5</button> and <button type="button" data-move-color="red">e5</button> become a lot closer in strength there.</div></li>
+                </ul>
+              </li>
+              <li><div class="lesson-bullet-text"><button type="button" data-move-color="red">d8</button> is strong. why? it works well with red <button type="button" data-move-color="red">e5</button>, since after blue <button type="button" data-move-color="blue">e6</button>, red has <button type="button" data-move-color="red">c7</button>.</div></li>
+              <li><div class="lesson-bullet-text"><button type="button" data-move-color="red">d6</button> and <button type="button" data-move-color="red">e7</button> are weak because they're one row too far from the top edge (compared to the usual <button type="button" data-move-color="red">d5</button> and <button type="button" data-move-color="red">e6</button>), losing the bridge ladder to blue <button type="button" data-move-color="blue">f5</button>.</div></li>
+              <li><div class="lesson-bullet-text"><button type="button" data-move-color="red">r4</button> is strong as it combines well with many third-row opening stones (like <button type="button" data-move-color="red">n3</button> in this example).</div></li>
+              <li><div class="lesson-bullet-text">notice how weak <button type="button" data-move-color="red">h14</button>, <button type="button" data-move-color="red">j13</button>, <button type="button" data-move-color="red">k14</button> are compared to their neighbors. usually, avoid these moves a bridge away from an opposing stone (<button type="button" data-move-color="blue">i15</button> here) near your own edge. the same goes for <button type="button" data-move-color="red">g6</button>, which is a bridge away from <button type="button" data-move-color="blue">f5</button>.</div></li>
+              <li><div class="lesson-bullet-text">notice how <button type="button" data-move-color="red">h15</button>, <button type="button" data-move-color="red">j15</button> are not that weak compared to their neighbors one further out (<button type="button" data-move-color="red">g15</button> and <button type="button" data-move-color="red">k15</button>). if you have to play close to your edge when there is an opposing stone (<button type="button" data-move-color="blue">i15</button>) intruding into your edge, often play adjacent to it.</div></li>
+              <li><div class="lesson-bullet-text">moves like <button type="button" data-move-color="red">k12</button> and nearby moves (playing moderately close to your own edge in the presence of an intruding opposing stone) seem underexplored by humans.</div></li>
+            </ul>
+            <h3>advanced insights</h3>
+            <ul>
+              <li><div class="lesson-bullet-text"><button type="button" data-move-color="red">k6</button> is surprisingly weak compared to its neighbors on the 6th row. why? it allows blue <button type="button" data-move-color="blue">m5</button>!, threatening to cut at <button type="button" data-move-color="blue">l4</button>; red could respond by playing <button type="button" data-move-color="red">l4</button> first, but that would be overplaying the top edge. I talk about this in <a href="https://www.hexwiki.net/index.php/Strategic_advice_from_KataHex#Threatening_a_bridge_cut">Strategic advice from KataHex</a>.</div></li>
+              <li><div class="lesson-bullet-text"><button type="button" data-move-color="red">l5</button> is surprisingly strong relative to its neighbors. it's normally too close to the edge but combines well with <button type="button" data-move-color="red">n3</button> locally.</div></li>
+              <li><div class="lesson-bullet-text">why is <button type="button" data-move-color="red">i8</button> so weak compared to <button type="button" data-move-color="red">h8</button> or <button type="button" data-move-color="red">j8</button>? I think it's because blue's response, <button type="button" data-move-color="blue">j6</button>, fits on two attractive diagonals: <button type="button" data-move-color="blue">j6</button>-<button type="button" data-move-color="blue">l5</button>-<button type="button" data-move-color="blue">n4</button> (this kind of diagonal relative to the <button type="button" data-move-color="red">n3</button> stone is common in third row openings) and <button type="button" data-move-color="blue">j6</button>-<button type="button" data-move-color="blue">i5</button>-<button type="button" data-move-color="blue">h4</button> connecting with blue <button type="button" data-move-color="blue">f5</button>.</div></li>
+              <li><div class="lesson-bullet-text">not all bridging directions are equally good; from <button type="button" data-move-color="red">d12</button>, bridging to <button type="button" data-move-color="red">e13</button> is better than bridging to <button type="button" data-move-color="red">c14</button> (where blue <button type="button" data-move-color="blue">d16</button> is especially efficient).</div></li>
+              <li><div class="lesson-bullet-text">why is <button type="button" data-move-color="red">p7</button> so strong compared to its neighbors (it receives a high prior probability in the net's intuition too)? I have not figured it out, but I believe understanding these kinds of moves (with enough confidence to play them in games instead of "safer" alternatives) represents a new step up in understanding. even if you don't need to play it in this early-game position, you may need to when other parts of the board are settled.</div></li>
+              <li><div class="lesson-bullet-text">it's scary to play moves like <button type="button" data-move-color="red">j9</button>. if your intuition is off by one cell and you play <button type="button" data-move-color="red">j8</button> or <button type="button" data-move-color="red">i9</button> instead, it becomes an inaccuracy, so usually you take the safe route and play something like <button type="button" data-move-color="red">j10</button>. again, you can avoid the decision in the opening, but there will be cases where you need to make these decisions in the middlegame.</div></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </main>
+    <script src="./position.js"></script>
+    <script src="./ui/study.js"></script>
+    <script src="./move_tree.js"></script>
+    <script src="./ui/lesson_board.js"></script>
+    <script src="./data/lessons-opening.js"></script>
+    <script src="./lessons.js"></script>
+    <script defer src="./analytics.js"></script>
+  </body>
+</html>
